@@ -1,0 +1,12 @@
+# Dispatcher policy of the install e2e's line repo (read by castline-control's cplat).
+# The e2e never runs a real unit: no issue here is labelled triaged, so every claim is empty.
+slots: 2
+budget:
+  mode: cost
+  usd_per_day: 1
+sources: [issues]
+ready:
+  exclude_labels: [blocked]
+gates:
+  approve_specs: human
+  merge: green-ci
