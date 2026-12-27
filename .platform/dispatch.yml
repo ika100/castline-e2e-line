@@ -3,7 +3,7 @@
 slots: 2
 budget:
   mode: cost
-  usd_per_day: 5
+  usd_per_day: 15
 sources: [issues]
 ready:
   exclude_labels: [blocked]
