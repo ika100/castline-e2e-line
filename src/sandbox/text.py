@@ -13,6 +13,11 @@ def word_count(text: str) -> int:
     return len(text.split())
 
 
+def title_case(text: str) -> str:
+    """Capitalise each word, keeping whitespace: "hello  wORLD" -> "Hello  World"."""
+    return re.sub(r"\S+", lambda m: m.group().capitalize(), text)
+
+
 def truncate(text: str, limit: int, ellipsis: str = "...") -> str:
     """Text cut to at most `limit` characters, ending in `ellipsis` when it was cut."""
     if limit < 0:
