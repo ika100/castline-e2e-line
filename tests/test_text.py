@@ -1,6 +1,6 @@
 import pytest
 
-from sandbox.text import slugify, truncate, word_count
+from sandbox.text import slugify, title_case, truncate, word_count
 
 
 @pytest.mark.parametrize(
@@ -14,6 +14,20 @@ def test_slugify(text, slug):
 def test_word_count():
     assert word_count("one two  three\nfour") == 4
     assert word_count("") == 0
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("hello  wORLD", "Hello  World"),
+        ("", ""),
+        ("  lead and trail  ", "  Lead And Trail  "),
+        ("tab\tand\nnewline", "Tab\tAnd\nNewline"),
+        ("ALREADY UPPER", "Already Upper"),
+    ],
+)
+def test_title_case(text, expected):
+    assert title_case(text) == expected
 
 
 def test_truncate():
